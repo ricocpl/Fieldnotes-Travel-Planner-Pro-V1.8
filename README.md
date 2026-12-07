@@ -1,63 +1,29 @@
-# Fieldnotes Travel Planner Pro V1.4 — Browser-Only
+# Fieldnotes Travel Planner Pro V1.7 — iPad Productivity Edition
 
-## Quick start (Windows Edge / Chrome)
+**Partial release: Compact Calendar + Documents workspace; native reader fallback included.** Upgraded directly from the actual V1.6 iPad source. No Python, Node.js or server required for runtime. No map-provider changes. Existing PDF binaries remain in the original database. The PDF.js dependency could not be retrieved in this environment; it is NOT bundled. See `vendor/pdfjs/INSTALL.md` for optional local installation and limitations.
 
-1. Extract the complete ZIP.
-2. Keep **index.html**, **app.js**, and **styles.css** in the same folder.
-3. Double-click **index.html** to open in Edge or Chrome. **No Python, Node.js, terminal commands, or locally installed server** are required.
-4. For Google Maps, choose **Map → Google Maps → API Setup**. The original **Interactive Map** remains the default and needs no Google API key.
+## 安裝及升級
+1. 在 V1.6 使用 Full ZIP Backup + PDFs，保存已驗證備份；重要 PDF 另行下載。保留舊版，勿清除 IndexedDB。
+2. 解壓新版 ZIP，將所有檔案（包括 vendor/）上傳至 GitHub Pages 靜態網站的發布根目錄。建議使用 HTTPS，不需任何 runtime 安裝。
+3. 用 iPad Safari 打開。若未見原有資料，可經右上角 ••• → Restore backup 選擇完整 ZIP，核對摘要後還原。避免同時在同 origin 的不同版本修改同一資料庫。
+4. 在 Safari 可選 Add to Home Screen。此版沒有新增 service worker，未承諾離線啟動。
 
-The app is *browser-only*, not fully offline. MapLibre/OpenFreeMap map layers, geographic search, and Google Maps Embed require an internet connection. Browsers or networks may block some third-party resources.
+## Calendar
+- 兩行頂部：Trip selector、＋新增活動、•••；第二行日期、View、Select/Move、Zoom、Focus。窄視窗將次要按鈕移入日期／縮放 popover 或 More。
+- 日期範圍按鈕：開始日期、可見日數、Today、Trip Start/End。
+- Select/Move：切換編輯模式、Undo/Redo、Snap。
+- Zoom：−／＋；撳比例開啟兩個比例滑桿。取消 Link axes 可獨立調整。35–200% 顯示比例；Fit Width / Height / Screen；Full Day、Travel Day、Automatic Activity Range、Custom hours。
+- Overview：顯示全旅程按週分組的每日活動摘要；點日期回到 Day。點活動查看詳情。Overview 不直接拖曳編輯。超過 15 日仍可查看，普通 Week 編輯仍為 1–15 日。
+- Focus：最大化日曆，再按相同按鈕離開。窄視窗可經 More → Calendar focus mode。
+- Pinch：已加入 calendar-only touch handling；尚未在 iPad Safari 實測，請優先用按鈕／滑桿。極密集的活動使用每日活動清單或重疊清單。
+- PNG/PDF/Print、備份、Theme、Category Manager 移至 More。
 
-## New in V1.4
+## Documents
+底部 Documents 自動索引當前 Trip 的活動 PDF，不會重複儲存 binary。支援按日期／活動／分類分組，搜尋、Today/Upcoming（旅程時區）、收藏、排序、前後文件、Go to Activity。橫向：文件清單＋閱讀區。直向：先清單再全寬閱讀。Maximise 隱藏主要導航，Back 返回。
 
-The map pane now supports a choice of **Interactive Map (MapLibre + OpenFreeMap)** and **Google Maps (official Maps Embed API)**. This is a *viewer-only* Google mode and does not replace the editable map:
+**PDF.js 未隨本 ZIP 提供。** 缺少本地 PDF.js 或渲染失敗時，使用原生內嵌預覽。iPad Safari 內嵌可能只顯示第一頁；請用 Open in Browser、Native Viewer 或 Download。可用時 Share 使用瀏覽器原生檔案分享。已加入本地 PDF.js 單頁閱讀整合程式碼（需另裝正式套件並測試），非已驗證的完整 PDF.js 交付。連續多頁捲動、內置 PDF 雙指縮放、PDF 搜尋、逐份閱讀位置記憶及文件分隔線拖動未完成。PDF 預覽不需要上傳檔案。
 
-- **Interactive Map**: original search, draggable georeferenced custom pins, selectable and saved WGS84 rectangle areas, pin filters, zoom/pan, Map/calendar links. This is also the mode for adding or moving pins.
-- **Google Maps**: `Destination` (trip destination or a default reference view), `Selected place` (a saved place's exact latitude/longitude), and `Directions` (between two different saved places). Standard zoom/pan is handled by the official Google iframe. **Open Maps** opens the current location or route on the Google Maps website.
-- Selecting an activity with a linked saved place while Google mode is active updates the iframe location to that place. Activities with no linked place use the trip destination; existing user-entered Google Maps URLs remain independent.
-- Clicking a saved map area while Google mode is active returns to **Interactive Map**, preserving the area drawing and fit-to-bounds workflow. Google Maps Embed cannot display the app's complete editable pin/area layers.
-- A missing API key displays setup guidance and never blocks timetable data, print/export, or the original map.
+## Storage and backup
+APP_VERSION 1.7.0; schema 4; IndexedDB version 2; database name fieldnotes-travel-planner; backup format 2. Existing attachment storage, ZIP validation and restore transaction code retained. New settings are optional `trip.ui.presentation17` properties. Old backups default safely. Full ZIP includes PDFs; JSON metadata export excludes binary. Limits remain 30 MiB per file, 250 MiB PDF total and 300 MiB ZIP. Actual iPad available memory/storage can be lower. No cross-device sync.
 
-All V1.3 colour overrides, Select / Move-Resize modes, 1–15-day timetable, editable Categories, Google Maps event links, three-pane layout, PNG/PDF print, and backup/restore are retained.
-
-## Google Maps Embed API configuration
-
-1. Create or select your [Google Cloud project](https://console.cloud.google.com/google/maps-apis).
-2. Link a billing account and enable **Maps Embed API**.
-3. Create a **separate Maps Embed API key** in Google Cloud Console > APIs & Services > Credentials.
-4. Restrict **API restrictions** to **Maps Embed API only**. When deploying to an HTTPS site, also apply **Websites / HTTP referrer restrictions** to the authorised site origins, as recommended by Google.
-5. In Fieldnotes, switch to **Google Maps**, choose **API Setup**, paste the key, and save. If the map fails, check key restrictions, enabled API, billing, browser console, connectivity, and embedded content restrictions.
-
-Official references:
-- https://developers.google.com/maps/documentation/embed/get-started
-- https://developers.google.com/maps/documentation/embed/embedding-map
-- https://developers.google.com/maps/documentation/embed/usage-and-billing
-- https://developers.google.com/maps/api-security-best-practices
-
-**Key and security notes**
-
-- The key is passed in the iframe URL and is therefore **browser-visible**, not a private server secret. **Do not paste an unrestricted key.**
-- Fieldnotes stores the key in this browser's localStorage when permitted; if denied, it is usable only for the current page session. The key is **not** included in JSON or ZIP trip backups, so you must configure it separately after restoring on another browser.
-- **`file://` caveat:** Browsers may omit HTTP `Referer` for locally opened files, which can cause a **website-restricted** Maps key to fail. The safe/recommended path for dependable Google Maps viewing is to host these three static files on **HTTPS** (GitHub Pages or an approved internal static host). This still needs no Python or application server. Do not loosen key restrictions merely to make local files work.
-- Maps Embed requests currently have no usage charge under Google's published pricing, **but require an API key and billing setup**. Other Google Cloud APIs can have charges if separately enabled/used.
-- Google Maps Embed is cross-origin; Fieldnotes **cannot observe arbitrary clicks inside it, edit its pins or capture its tiles into timetable exports**. The existing MapLibre map is the editing tool; timetable PNG/PDF never includes map imagery.
-
-## Backup & upgrade from V1.3
-
-1. In V1.3: **Export / Backup → Full JSON Backup**.
-2. Open V1.4 and choose **Restore Backup (⇧)**.
-3. Confirm after exporting any existing V1.4 trip data you want to keep.
-4. The V1.3 file is migrated without changing existing places, event IDs, coordinates, category IDs, map areas, or panel layout. `mapProvider` defaults to `openfree` for V1.3 files.
-5. The appVersion is **1.4.0**. The JSON schema stays **3** because the new map preferences are backward-compatible optional fields.
-
-`file://` browser storage is not guaranteed to persist across browser policies, folder moves, devices, or different URLs. **Use JSON backups regularly.** No cloud sync is provided.
-
-For iOS Safari, HTTPS static hosting is recommended instead of opening a local HTML preview in Files.
-
-## Known limitations and testing
-
-- This release was tested with local Chromium using inline V1.4 HTML/CSS/JavaScript and a **mocked** Google iframe response. Official URL generation and UI workflows were verified; **a live Google Embed API key / actual map tile delivery were not verified**.
-- Due to test-environment restrictions, persistence on a normal same-origin HTTPS site, local `file://` navigation, mobile touch, and live MapLibre rendering were not verifiable. See TEST_RESULTS_V1_4.md.
-- Google Maps directions are rendered by the provider with `mode=driving` when two saved place coordinates are chosen; route conditions and travel time are Google's output, not a guarantee from Fieldnotes.
-- This release did not implement Google Maps JS API, Google location search within the app, custom Google iframe pins, or map export. Such functionality is outside the supplied Maps Embed API scope.
+See TEST_RESULTS_V1_7.md for tested and untested workflows. This build has not been validated on physical iPad Safari, live map connections, actual IndexedDB persistence or the missing PDF.js distribution. Always maintain a verified backup before deploying an upgrade.

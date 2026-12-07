@@ -1,0 +1,7 @@
+# Optional local PDF.js distribution — not bundled in this delivery
+
+The official distribution could not be downloaded in the development environment. The Documents module therefore attempts the local PDF.js import and falls back to the existing native PDF preview, Open in Browser and Download. It never sends your PDF to a remote rendering service.
+
+To enable the experimental local PDF.js reader, obtain the official maintained **generic or legacy browser distribution** from https://github.com/mozilla/pdf.js/releases (the official release inspected during development was v6.5.438, 1 November 2026). Choose a release compatible with your iPad Safari version and keep the matching worker and all bundled assets from the same release. Extract the distribution contents here; do not use a source-code ZIP, mix versions, or add an extra enclosing folder. Preserve the distribution's licence notices.
+
+Expected structure: `vendor/pdfjs/build/pdf.mjs`, `vendor/pdfjs/build/pdf.worker.mjs`, other sibling build assets (including any renderer workers), `vendor/pdfjs/web/cmaps/`, `vendor/pdfjs/web/standard_fonts/`, `vendor/pdfjs/web/wasm/`, and the rest of the distribution. Deploy the complete application via HTTPS. Reopen Documents and select a PDF. The single-page reader is an integration scaffold that must be tested with the installed distribution, especially on Safari; continuous multi-page scrolling and PDF pinch gestures are not implemented in this delivery. If loading or rendering fails, native viewing and original-byte download remain available.
