@@ -1,29 +1,25 @@
-# Fieldnotes Travel Planner Pro V1.7 — iPad Productivity Edition
+# Fieldnotes Travel Planner V1.8 — iPad Document & Export Workspace Edition
 
-**Partial release: Compact Calendar + Documents workspace; native reader fallback included.** Upgraded directly from the actual V1.6 iPad source. No Python, Node.js or server required for runtime. No map-provider changes. Existing PDF binaries remain in the original database. The PDF.js dependency could not be retrieved in this environment; it is NOT bundled. See `vendor/pdfjs/INSTALL.md` for optional local installation and limitations.
+Browser-only upgrade of the actual V1.7 iPad Edition. No Python, Node.js, installation, or backend is required for use. Recommended deployment: HTTPS GitHub Pages.
 
-## 安裝及升級
-1. 在 V1.6 使用 Full ZIP Backup + PDFs，保存已驗證備份；重要 PDF 另行下載。保留舊版，勿清除 IndexedDB。
-2. 解壓新版 ZIP，將所有檔案（包括 vendor/）上傳至 GitHub Pages 靜態網站的發布根目錄。建議使用 HTTPS，不需任何 runtime 安裝。
-3. 用 iPad Safari 打開。若未見原有資料，可經右上角 ••• → Restore backup 選擇完整 ZIP，核對摘要後還原。避免同時在同 origin 的不同版本修改同一資料庫。
-4. 在 Safari 可選 Add to Home Screen。此版沒有新增 service worker，未承諾離線啟動。
+## 使用及升級
 
-## Calendar
-- 兩行頂部：Trip selector、＋新增活動、•••；第二行日期、View、Select/Move、Zoom、Focus。窄視窗將次要按鈕移入日期／縮放 popover 或 More。
-- 日期範圍按鈕：開始日期、可見日數、Today、Trip Start/End。
-- Select/Move：切換編輯模式、Undo/Redo、Snap。
-- Zoom：−／＋；撳比例開啟兩個比例滑桿。取消 Link axes 可獨立調整。35–200% 顯示比例；Fit Width / Height / Screen；Full Day、Travel Day、Automatic Activity Range、Custom hours。
-- Overview：顯示全旅程按週分組的每日活動摘要；點日期回到 Day。點活動查看詳情。Overview 不直接拖曳編輯。超過 15 日仍可查看，普通 Week 編輯仍為 1–15 日。
-- Focus：最大化日曆，再按相同按鈕離開。窄視窗可經 More → Calendar focus mode。
-- Pinch：已加入 calendar-only touch handling；尚未在 iPad Safari 實測，請優先用按鈕／滑桿。極密集的活動使用每日活動清單或重疊清單。
-- PNG/PDF/Print、備份、Theme、Category Manager 移至 More。
+1. 在 V1.7 先建立 Full ZIP Backup + PDFs，保留原版及重要 PDF 的獨立副本。
+2. 解壓本版本，將整個資料夾內的 `index.html`, `app.js`, `styles.css`, `ipad.css`, `ipad-v17.css`, `ipad-v18.css`, `manifest.webmanifest`, 圖示及 `vendor/` 一同上傳至 GitHub Pages。不要只替換 HTML。
+3. 使用原有網站 origin 開啟新版（同一 scheme/host/port 的瀏覽器儲存才可能共用；不同裝置仍須自行備份及還原）。先確認旅程及 PDF，再建立新 ZIP。
+4. Export / Print：橫向左側設定、右側預覽；窄畫面撳 Settings 開啟抽屜，再撳 Back to preview 收起。Preview Zoom 不會修改 Export Scale。選擇 Single page 或 Scroll pages；PNG 或 Print / Save as PDF 沿用原本輸出引擎。Safari 的實際 PDF 儲存由系統列印／分享介面處理。
+5. Documents → Upload PDF：可同時選擇多份 PDF，預設存為 General trip document，亦可以指定已有活動。唔需要建立 placeholder activity。每份 PDF 旁的 ⋯ 可改名、設定分類及備註、連結／解除／重新指定活動，或者確認刪除。刪除活動時預設保留附件為 Trip Documents。
+6. Documents 選取 PDF：頂部單一工具列，透過 ⋯ 可存取其餘動作。Native preview 可能只顯示第一頁或空白；選 Open in Browser 或 Download 開啟完整原始檔。原生 PDF 多頁功能取決於 iPadOS/Safari。
+7. Backup / Restore：請使用 Full ZIP Backup + PDFs。Format 3 包含兩類文件及原始 bytes；JSON metadata backup 不含 PDFs。V1.8 支援舊備份格式，舊 app 不應嘗試開啟含獨立文件的 V1.8 備份。
 
-## Documents
-底部 Documents 自動索引當前 Trip 的活動 PDF，不會重複儲存 binary。支援按日期／活動／分類分組，搜尋、Today/Upcoming（旅程時區）、收藏、排序、前後文件、Go to Activity。橫向：文件清單＋閱讀區。直向：先清單再全寬閱讀。Maximise 隱藏主要導航，Back 返回。
+## PDF.js decision
 
-**PDF.js 未隨本 ZIP 提供。** 缺少本地 PDF.js 或渲染失敗時，使用原生內嵌預覽。iPad Safari 內嵌可能只顯示第一頁；請用 Open in Browser、Native Viewer 或 Download。可用時 Share 使用瀏覽器原生檔案分享。已加入本地 PDF.js 單頁閱讀整合程式碼（需另裝正式套件並測試），非已驗證的完整 PDF.js 交付。連續多頁捲動、內置 PDF 雙指縮放、PDF 搜尋、逐份閱讀位置記憶及文件分隔線拖動未完成。PDF 預覽不需要上傳檔案。
+The supplied modern PDF.js 6.5.438 core and worker were inspected and attempted in Chromium 144; rendering failed because modern Map methods were absent. The matching official legacy archive could not be retrieved in the development environment. The shipped application deliberately uses the native reader, with Open in Browser and Download. PDF.js is not bundled or enabled, and the retained optional integration code is not an advertised completed feature. No external PDF processing is used.
 
-## Storage and backup
-APP_VERSION 1.7.0; schema 4; IndexedDB version 2; database name fieldnotes-travel-planner; backup format 2. Existing attachment storage, ZIP validation and restore transaction code retained. New settings are optional `trip.ui.presentation17` properties. Old backups default safely. Full ZIP includes PDFs; JSON metadata export excludes binary. Limits remain 30 MiB per file, 250 MiB PDF total and 300 MiB ZIP. Actual iPad available memory/storage can be lower. No cross-device sync.
+## Known limits
 
-See TEST_RESULTS_V1_7.md for tested and untested workflows. This build has not been validated on physical iPad Safari, live map connections, actual IndexedDB persistence or the missing PDF.js distribution. Always maintain a verified backup before deploying an upgrade.
+- Local IndexedDB persistence and true iPad Safari / GitHub Pages behaviour require real-device verification. The browser test environment blocked navigation to localhost; QA used a storage substitute, real JSZip generation and real byte comparison. Native PDF pixels/multi-page display, print-to-PDF on iPad, Apple Pencil gestures and live maps were not verified.
+- Existing attachment limits retained: 30 MiB per PDF, 250 MiB total and 300 MiB ZIP archive. Existing oversized libraries are not automatically pruned.
+- Native viewer is the release reader; custom PDF page controls, continuous multi-page PDF.js rendering and pinch gestures are not enabled. Export preview supports single page and scrolling pages separately.
+- Fixed adaptive sidebar rather than drag-resizing; portrait drawer is the alternative. Existing page export margins/density model retained.
+- Browser storage is device-specific and may be evicted. Keep verified Full ZIP backups outside the browser. Same-origin tabs share the same IndexedDB. Close older app tabs before upgrading; downgrade from schema 5 is not supported.
